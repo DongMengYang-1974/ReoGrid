@@ -191,7 +191,7 @@ namespace unvell.ReoGrid.WinForm
 		{
 			System.Drawing.Graphics g = e.Graphics;
 
-			int hh = (int)Math.Round(Height / 2f);
+			int hh = (int)Math.Round(Height / 2f)+10;
 
 			GraphicsToolkit.FillTriangle(g, 8, new Point(10, hh), GraphicsToolkit.TriangleDirection.Left,
 				viewScroll > 0 ? SystemPens.WindowText : SystemPens.GrayText);
