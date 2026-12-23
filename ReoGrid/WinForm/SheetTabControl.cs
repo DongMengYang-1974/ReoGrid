@@ -38,6 +38,26 @@ namespace unvell.ReoGrid.WinForm
 	/// </summary>
 	internal class SheetTabControl : Control, ISheetTabControl
 	{
+    ///change start
+    private int _tabHeight = 28;          // 原硬编码值，从源码里找到真实数字替换
+    public int SheetTabHeight
+    {
+        get { return _tabHeight; }
+        set
+        {
+            if (value < 16 || value == _tabHeight) return;  // 下限保护，避免画出负数区
+            _tabHeight = value;
+            OnTabHeightChanged();          // 触发重新布局
+        }
+    }
+    
+    private void OnTabHeightChanged()
+    {
+        // 让控件自身 + 父级 viewport 重新计算可用区域
+        this.Invalidate();
+    }
+    ///change end
+    
 		private ReoGridControl grid;
 		private System.Drawing.Graphics g;
 
